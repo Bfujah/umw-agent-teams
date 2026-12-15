@@ -1,0 +1,145 @@
+file,model,design,N,rep,harness,task,correct,regraded,grounded,failure,lines_missing,lines_wrong,line_agents_all_right,refs_used,typed_bad_ids,n_calls,input_tokens,output_tokens,coordinator_input_tokens,sub_input_tokens,latency_s,stopped
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,128,1,1.2.1,P4-plan,True,True,True,correct,,,True,16,0,4,100752,18525,12624,88128,1320.35,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,94737,12285,9361,85376,917.59,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,128,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,74188,7320,10912,63276,609.76,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,31467,6151,8880,22587,433.22,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,128,2,1.2.1,P4-plan,False,False,False,line agent error,,L3,False,15,0,4,75730,15887,12573,63157,1099.33,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,128,2,1.2.1,P4-counts,True,True,False,"correct, ungrounded",,,True,0,0,4,122935,14025,9419,113516,1065.14,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,128,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,75343,9991,14748,60595,789.0,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,128,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,4,33071,6322,15346,17725,451.48,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,128,3,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,15,0,4,98047,16134,12724,85323,1140.21,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,128,3,1.2.1,P4-counts,False,False,True,line agent error,,L2,False,0,0,4,77114,13991,9043,68071,1005.6,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,128,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,3,0,4,56658,7717,10522,46136,626.41,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,128,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,4,37994,7284,19991,18003,501.3,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,128,1,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,4,113506,23396,11491,102015,1597.81,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,94350,12248,8974,85376,949.34,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,128,1,1.2.1,P4-root-cause,False,False,True,merge error,,,True,0,0,8,123921,10254,60645,63276,876.21,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,30460,5786,7873,22587,433.09,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,128,2,1.2.1,P4-plan,False,False,False,line agent error,,L3,False,0,0,7,116441,35227,53284,63157,2377.11,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,128,2,1.2.1,P4-counts,True,True,False,"correct, ungrounded",,,True,0,0,4,122855,14079,9339,113516,1062.03,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,128,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,72284,8917,11689,60595,726.08,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,128,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,25981,6212,8256,17725,427.86,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,128,3,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,0,0,4,101806,21979,16483,85323,1457.53,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,128,3,1.2.1,P4-counts,False,False,True,line agent error,,L2,False,0,0,6,93490,16921,15360,78130,1215.44,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,128,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,56235,8643,10099,46136,681.12,answered
+results/p4/P4_E3/gpt-oss-120b@long/n128_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,128,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,26731,7014,8728,18003,476.58,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,64,1,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,0,0,4,62227,8526,9162,53065,633.89,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,70735,7438,7225,63510,590.01,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,64,1,1.2.1,P4-root-cause,True,True,False,"correct, ungrounded",,,True,0,0,4,57630,4387,8297,49333,400.02,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r1.json,gpt-oss-120b@long,A3LM2R,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,18753,4346,6335,12418,312.57,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,64,2,1.2.1,P4-plan,True,True,True,correct,,,True,16,0,4,60196,7453,9176,51020,565.16,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,52656,6294,7095,45561,518.88,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,40807,4273,8223,32584,379.2,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r2.json,gpt-oss-120b@long,A3LM2R,64,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,5,32277,4137,13793,18484,325.63,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,64,3,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,16,0,5,63361,6537,33837,29524,544.48,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,64,3,1.2.1,P4-counts,True,True,False,"correct, ungrounded",,,True,0,0,5,96005,6524,25345,70660,554.58,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,3,0,4,40022,4134,8346,31676,371.72,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2R_r3.json,gpt-oss-120b@long,A3LM2R,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,6,48227,6070,23427,24800,446.76,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,64,1,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,0,0,4,63663,12905,8863,54800,932.22,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,70544,7407,7034,63510,590.91,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,64,1,1.2.1,P4-root-cause,True,True,False,"correct, ungrounded",,,True,0,0,7,124595,5750,75262,49333,567.05,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r1.json,gpt-oss-120b@long,A3LM2,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,18518,4343,6100,12418,312.77,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,64,2,1.2.1,P4-plan,False,False,True,merge error,,,True,0,0,4,59215,21986,8195,51020,1375.53,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,52464,5725,6903,45561,486.48,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,39814,4111,7230,32584,379.66,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r2.json,gpt-oss-120b@long,A3LM2,64,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,9,68519,6966,50035,18484,509.64,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,64,3,1.2.1,P4-plan,True,True,False,"correct, ungrounded",,,True,0,0,4,37816,7644,8292,29524,554.6,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,64,3,1.2.1,P4-counts,True,True,False,"correct, ungrounded",,,True,0,0,4,77746,6652,7086,70660,544.92,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,39447,4134,7771,31676,370.8,answered
+results/p4/P4_E3/gpt-oss-120b@long/n64_A3LM2_r3.json,gpt-oss-120b@long,A3LM2,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,3,31512,5696,6712,24800,408.47,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,128,1,1.2.1,P4-plan,True,True,True,correct,,,True,16,0,6,166739,68484,97107,69632,391.3,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,121569,65810,18400,103169,363.46,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,128,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,3,0,4,82245,56085,21248,60997,307.97,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,7,82175,30419,51396,30779,166.07,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,128,2,1.2.1,P4-plan,True,True,True,correct,,,True,16,0,5,89357,46351,36710,52647,254.97,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,128,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,6,143250,53742,58410,84840,303.1,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,128,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,4,0,5,132550,40285,68871,63679,226.3,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,128,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,19,263128,29219,226631,36497,163.8,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,128,3,1.2.1,P4-plan,True,True,True,correct,,,True,15,0,4,68382,55450,6731,61651,306.73,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,128,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,8,218665,111855,18449,200216,617.0,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,128,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,5,99855,37462,24674,75181,208.21,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,128,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,13,113078,31894,74838,38240,178.7,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,128,1,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,4,71650,65108,11593,60057,358.22,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,123599,72120,20430,103169,399.12,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,128,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,6,107283,45357,46286,60997,252.27,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,8,124156,59143,84896,39260,322.8,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,128,2,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,5,77345,46241,24698,52647,256.43,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,128,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,116307,49917,31467,84840,280.38,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,128,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,78414,48407,14735,63679,267.77,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,128,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,8,196901,36356,160404,36497,208.74,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,128,3,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,5,86858,53905,25207,61651,299.68,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,128,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,125850,55612,25742,100108,309.65,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,128,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,87150,57253,11969,75181,315.44,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n128_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,128,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,5,66904,38808,28664,38240,214.68,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,64,1,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,4,47313,35942,5361,41952,196.16,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,97006,43072,35746,61260,237.7,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,64,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,64289,31081,10111,54178,172.73,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r1.json,qwen3.5-35b-a3b@long,A3LM2R,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,6,79873,31637,49250,30623,174.1,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,64,2,1.2.1,P4-plan,True,True,True,correct,,,True,14,0,4,43246,26578,5483,37763,145.53,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,6,129332,41861,23813,105519,233.01,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,11,92055,20530,50651,41404,116.01,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r2.json,qwen3.5-35b-a3b@long,A3LM2R,64,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,6,43779,20518,26089,17690,114.01,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,64,3,1.2.1,P4-plan,True,True,True,correct,,,True,16,0,4,47691,25177,4914,42777,139.65,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,64,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,115710,34164,34443,81267,192.06,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,4,53378,22892,5476,47902,127.37,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2R_r3.json,qwen3.5-35b-a3b@long,A3LM2R,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,7,57813,19325,39911,17902,107.1,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,64,1,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,4,50223,36644,8271,41952,201.08,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,75750,43686,14490,61260,241.37,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,64,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,7,105724,30298,51546,54178,172.83,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r1.json,qwen3.5-35b-a3b@long,A3LM2,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,9,111832,61061,33669,78163,335.12,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,64,2,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,5,53574,27752,15811,37763,153.27,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,4,77896,31163,3902,73994,173.55,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,6,85361,26514,43957,41404,149.3,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r2.json,qwen3.5-35b-a3b@long,A3LM2,64,2,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,8,101139,22707,83449,17690,126.98,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,64,3,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,5,57940,31761,15163,42777,175.42,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,64,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,6,141096,38031,59829,81267,215.76,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,6,82276,28250,34374,47902,159.17,answered
+results/p4/P4_E3/qwen3.5-35b-a3b@long/n64_A3LM2_r3.json,qwen3.5-35b-a3b@long,A3LM2,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,8,74455,19119,56553,17902,105.75,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,128,1,1.2.1,P4-plan,False,False,True,line agent error,,L2,False,0,2,11,523411,182961,134758,388653,962.56,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,7,284150,59225,167556,116594,323.34,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,128,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,6,214879,55510,85097,129782,307.64,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,7,266606,54180,118179,148427,287.04,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,128,2,1.2.1,P4-plan,False,False,True,line agent error,,"L3,L4",False,11,0,6,240673,72040,88174,152499,374.67,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,128,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,8,287376,66907,172367,115009,343.3,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,128,2,1.2.1,P4-root-cause,False,False,True,line agent error,,L3,False,0,0,5,207158,49223,37021,170137,250.72,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,128,2,1.2.1,P4-maintenance,False,False,True,line agent error,,L1,False,0,0,7,242965,50296,127769,115196,256.99,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,128,3,1.2.1,P4-plan,True,True,True,correct,,,True,15,0,13,728261,221497,179791,548470,1123.51,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,128,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,7,295396,74771,132942,162454,383.83,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,128,3,1.2.1,P4-root-cause,True,True,True,correct,,L3,False,0,0,10,443436,87201,156992,286444,443.77,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,128,3,1.2.1,P4-maintenance,False,False,True,line agent error,,L1,False,0,0,8,835706,54017,152291,683415,292.2,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,128,1,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,7,298114,78480,112664,185450,402.64,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,128,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,6,241977,69280,83950,158027,350.0,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,128,1,1.2.1,P4-root-cause,False,False,True,merge error,,,True,0,0,20,595739,51728,465957,129782,269.48,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,128,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,5,194332,42685,45905,148427,214.02,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,128,2,1.2.1,P4-plan,False,False,True,line agent error,,L3,False,0,3,10,600148,89345,382065,218083,493.84,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,128,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,7,239317,85858,64388,174929,443.06,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,128,2,1.2.1,P4-root-cause,True,True,True,correct,,L3,False,0,0,18,348489,60108,150868,197621,327.17,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,128,2,1.2.1,P4-maintenance,False,False,True,line agent error,,L1,False,0,0,7,200151,46662,84955,115196,245.63,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,128,3,1.2.1,P4-plan,False,False,True,merge error,,,True,0,0,20,750590,104858,596902,153688,569.57,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,128,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,9,320270,104062,62246,258024,528.6,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,128,3,1.2.1,P4-root-cause,True,True,True,correct,,L3,False,0,0,9,372728,67539,215340,157388,349.57,answered
+results/p4/P4_E3/qwen3.5-4b@long/n128_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,128,3,1.2.1,P4-maintenance,False,False,True,line agent error,,L1,False,0,0,7,912354,72158,169016,743338,390.48,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,64,1,1.2.1,P4-plan,False,False,True,line agent error,,L3,False,14,0,7,187467,58069,56120,131347,289.42,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,7,247847,50854,97865,149982,256.25,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,64,1,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,7,252541,34896,129003,123538,180.91,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r1.json,qwen3.5-4b@long,A3LM2R,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,7,172161,35883,62026,110135,178.57,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,64,2,1.2.1,P4-plan,True,True,True,correct,,,True,14,0,4,118252,43232,5299,112953,212.59,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,147719,52895,30593,117126,263.94,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,6,114542,29192,40488,74054,146.23,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r2.json,qwen3.5-4b@long,A3LM2R,64,2,1.2.1,P4-maintenance,True,True,True,correct,,"L1,L3",False,0,0,4,345758,44702,10199,335559,226.23,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,64,3,1.2.1,P4-plan,False,False,True,line agent error,,L3,False,0,1,5,149613,54607,63937,85676,277.1,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,64,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,5,188603,58179,29937,158666,293.9,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,18,489381,60695,240032,249349,305.26,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2R_r3.json,qwen3.5-4b@long,A3LM2R,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,5,134555,36273,11568,122987,178.13,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,64,1,1.2.1,P4-plan,False,False,True,line agent error,,L3,False,0,1,9,238320,62802,126479,111841,269.92,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,64,1,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,19,644558,68098,477265,167293,308.0,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,64,1,1.2.1,P4-root-cause,False,False,False,line coverage,"L1,L2,L3,L4",,False,0,0,1,6643,728,6643,0,5.74,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r1.json,qwen3.5-4b@long,A3LM2,64,1,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,15,1273412,109633,96372,1177040,569.98,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,64,2,1.2.1,P4-plan,True,True,True,correct,,,True,0,0,7,172153,53821,32076,140077,265.69,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,64,2,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,6,163990,39727,46864,117126,197.08,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,64,2,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,7,166916,34015,63608,103308,172.61,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r2.json,qwen3.5-4b@long,A3LM2,64,2,1.2.1,P4-maintenance,False,False,True,line agent error,,"L1,L3",False,0,0,7,442780,54080,57439,385341,272.96,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,64,3,1.2.1,P4-plan,False,False,True,line agent error,,L3,False,0,2,7,151426,46174,62183,89243,229.91,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,64,3,1.2.1,P4-counts,True,True,True,correct,,,True,0,0,7,227278,55369,68612,158666,281.13,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,64,3,1.2.1,P4-root-cause,True,True,True,correct,,,True,0,0,8,112021,20574,47939,64082,102.63,answered
+results/p4/P4_E3/qwen3.5-4b@long/n64_A3LM2_r3.json,qwen3.5-4b@long,A3LM2,64,3,1.2.1,P4-maintenance,True,True,True,correct,,,True,0,0,10,428939,71144,182965,245974,354.28,answered

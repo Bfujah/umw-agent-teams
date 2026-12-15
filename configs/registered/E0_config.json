@@ -1,0 +1,806 @@
+{
+ "_readme": "P4 multi-line plant runs for run_p1ext.py (python run_p1ext.py --config p4_config.json --exp P4_PILOT). Harness scripts/eval_harness_p4_v100.py; plant p4_tools/p4_plant.py; plan Claude outputs/P4/P4_PLAN.md. Models, servers and sampling copied unchanged from p2_config.json / p3_config.json.",
+ "dataset": "C:\\Users\\User\\Desktop\\Research\\umich_Agent\\UMW_Code\\Dataset",
+ "harness": "scripts/eval_harness_p4_v101.py",
+ "out_root": "results/p4",
+ "llama_server": "C:\\Users\\User\\Desktop\\Research\\umich_Agent\\llama.cpp\\llama-server.exe",
+ "servers": {
+  "qwen35_4b_long": {
+   "base_url": "http://127.0.0.1:8080/v1",
+   "ready_timeout_s": 3600,
+   "cmd": [
+    "{llama_server}",
+    "-hf",
+    "unsloth/Qwen3.5-4B-GGUF:UD-Q4_K_XL",
+    "--jinja",
+    "-c",
+    "262144",
+    "-ngl",
+    "99",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+   ]
+  },
+  "qwen35_35b_long": {
+   "base_url": "http://127.0.0.1:8080/v1",
+   "ready_timeout_s": 3600,
+   "cmd": [
+    "{llama_server}",
+    "-hf",
+    "unsloth/Qwen3.5-35B-A3B-GGUF:UD-Q4_K_XL",
+    "--jinja",
+    "-c",
+    "262144",
+    "-ngl",
+    "99",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+   ]
+  },
+  "gptoss_120b_long": {
+   "base_url": "http://127.0.0.1:8080/v1",
+   "ready_timeout_s": 7200,
+   "cmd": [
+    "{llama_server}",
+    "-hf",
+    "ggml-org/gpt-oss-120b-GGUF",
+    "--jinja",
+    "-c",
+    "131072",
+    "-ngl",
+    "99",
+    "--n-cpu-moe",
+    "99",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+   ]
+  }
+ },
+ "models": {
+  "qwen3.5-4b@long": {
+   "label": "Qwen3.5-4B",
+   "model": "local",
+   "server": "qwen35_4b_long",
+   "price": [
+    0,
+    0
+   ],
+   "seed_per_rep": true,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+   },
+   "extra_body": {
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   },
+   "note": "Qwen3.5-4B UD-Q4_K_XL, llama.cpp, RTX 5090; long context for batch scaling",
+   "harness_args": [
+    "--keep-reasoning",
+    "--format-retries",
+    "3"
+   ]
+  },
+  "qwen3.5-35b-a3b@long": {
+   "label": "Qwen3.5-35B-A3B",
+   "model": "local",
+   "server": "qwen35_35b_long",
+   "price": [
+    0,
+    0
+   ],
+   "seed_per_rep": true,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+   },
+   "extra_body": {
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   },
+   "note": "Qwen3.5-35B-A3B MoE UD-Q4_K_XL, llama.cpp, RTX 5090; long context for batch scaling",
+   "harness_args": [
+    "--keep-reasoning",
+    "--format-retries",
+    "3"
+   ]
+  },
+  "gpt-oss-120b@long": {
+   "label": "gpt-oss-120b",
+   "model": "local",
+   "server": "gptoss_120b_long",
+   "price": [
+    0,
+    0
+   ],
+   "seed_per_rep": true,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0
+   },
+   "note": "gpt-oss-120b MXFP4, experts in system RAM, llama.cpp, RTX 5090 + 128 GB; long context; D4 all-local escalation target",
+   "harness_args": [
+    "--keep-reasoning",
+    "--format-retries",
+    "3"
+   ]
+  }
+ },
+ "experiments": {
+  "P4_PILOT": {
+   "description": "P4 pilot: Qwen3.5-4B, N = 16 (cohort seed by the seed rule), six cells (A1/A3 x M1/M2, critic on in M2), replicate 1. Not pooled with main runs.",
+   "models": [
+    "qwen3.5-4b@long"
+   ],
+   "reps": "1-1",
+   "conditions": [
+    {
+     "id": "n16_A1M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M1",
+      "--design",
+      "A1M1"
+     ]
+    },
+    {
+     "id": "n16_A1M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--design",
+      "A1M2"
+     ]
+    },
+    {
+     "id": "n16_A1M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A1M2C"
+     ]
+    },
+    {
+     "id": "n16_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    },
+    {
+     "id": "n16_A3M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--design",
+      "A3M2"
+     ]
+    },
+    {
+     "id": "n16_A3M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A3M2C"
+     ]
+    }
+   ],
+   "harness": "scripts/eval_harness_p4_v100.py"
+  },
+  "P4_PILOT2": {
+   "description": "P4 pilot 2 (harness v1.0.1): Qwen3.5-4B at N = 128 (A1M1, A3M1, A3M2C) to check budgets and A3-M1 report length; Qwen3.5-35B-A3B and gpt-oss-120b at N = 16 (A1M2, A3M1) to check tool handling. Replicate 1; not pooled with main runs.",
+   "harness": "scripts/eval_harness_p4_v101.py",
+   "reps": "1-1",
+   "models": [
+    "qwen3.5-4b@long",
+    "qwen3.5-35b-a3b@long",
+    "gpt-oss-120b@long"
+   ],
+   "conditions": [
+    {
+     "id": "n128_A1M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "128",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M1",
+      "--design",
+      "A1M1"
+     ]
+    },
+    {
+     "id": "n128_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "128",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    },
+    {
+     "id": "n128_A3M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "128",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A3M2C"
+     ]
+    },
+    {
+     "id": "n16_A1M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--design",
+      "A1M2"
+     ]
+    },
+    {
+     "id": "n16_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    }
+   ]
+  },
+  "P4_E0": {
+   "description": "P4 main study (pre-registered: Claude outputs/P4/P4_PREREG.md): 3 models x 6 cells (A1/A3 x M1/M2, critic on in M2) x N 16/32/64 x 3 replicates = 162 runs, 4 questions each.",
+   "harness": "scripts/eval_harness_p4_v101.py",
+   "models": [
+    "qwen3.5-4b@long",
+    "qwen3.5-35b-a3b@long",
+    "gpt-oss-120b@long"
+   ],
+   "reps": "1-3",
+   "conditions": [
+    {
+     "id": "n16_A1M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M1",
+      "--design",
+      "A1M1"
+     ]
+    },
+    {
+     "id": "n16_A1M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--design",
+      "A1M2"
+     ]
+    },
+    {
+     "id": "n16_A1M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A1M2C"
+     ]
+    },
+    {
+     "id": "n16_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    },
+    {
+     "id": "n16_A3M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--design",
+      "A3M2"
+     ]
+    },
+    {
+     "id": "n16_A3M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "16",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A3M2C"
+     ]
+    },
+    {
+     "id": "n32_A1M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M1",
+      "--design",
+      "A1M1"
+     ]
+    },
+    {
+     "id": "n32_A1M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--design",
+      "A1M2"
+     ]
+    },
+    {
+     "id": "n32_A1M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A1M2C"
+     ]
+    },
+    {
+     "id": "n32_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    },
+    {
+     "id": "n32_A3M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--design",
+      "A3M2"
+     ]
+    },
+    {
+     "id": "n32_A3M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "32",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A3M2C"
+     ]
+    },
+    {
+     "id": "n64_A1M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M1",
+      "--design",
+      "A1M1"
+     ]
+    },
+    {
+     "id": "n64_A1M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--design",
+      "A1M2"
+     ]
+    },
+    {
+     "id": "n64_A1M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A1",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A1M2C"
+     ]
+    },
+    {
+     "id": "n64_A3M1",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M1",
+      "--design",
+      "A3M1"
+     ]
+    },
+    {
+     "id": "n64_A3M2",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--design",
+      "A3M2"
+     ]
+    },
+    {
+     "id": "n64_A3M2C",
+     "args": [
+      "--task-set",
+      "p4-plant",
+      "--cohort-size",
+      "64",
+      "--max-tool-calls",
+      "20",
+      "--max-turns",
+      "30",
+      "--max-tokens",
+      "16384",
+      "--arch",
+      "A3",
+      "--memory",
+      "M2",
+      "--critic",
+      "on",
+      "--design",
+      "A3M2C"
+     ]
+    }
+   ]
+  }
+ }
+}

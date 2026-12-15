@@ -1,0 +1,2 @@
+# keep every file byte-identical so verify_hashes.py works on all platforms
+* -text

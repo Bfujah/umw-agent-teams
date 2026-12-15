@@ -1,0 +1,261 @@
+"""Offline tests for eval_harness_p4_v102.py with scripted models (no server).
+Run from the umw_agentic folder: PYTHONPATH=. python -m pytest -q scripts/p4_tests/test_v100.py
+
+The scripted 'oracle' agent decides only from what the tools returned to it (tool messages, the
+board, or sub-agent replies), so a pass shows that every design delivers enough information to
+reach the tool key, and that the key, parsing and grading agree."""
+import json, os, re, sys, types, itertools
+import pytest
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import eval_harness_p4_v102 as H   # noqa: E402
+from p4_tools import p4_plant as PL  # noqa: E402
+
+_ids = itertools.count()
+
+
+def _tc(name, args):
+    return types.SimpleNamespace(id=f"c{next(_ids)}", function=types.SimpleNamespace(name=name, arguments=json.dumps(args)))
+
+
+def _resp(content="", tcs=None):
+    msg = types.SimpleNamespace(content=content, tool_calls=tcs or None, model_extra={})
+    return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg, finish_reason="stop")],
+                                 usage=types.SimpleNamespace(prompt_tokens=100, completion_tokens=10))
+
+
+# ---------------- oracle reasoning from tool outputs only
+def decide(rows):
+    """rows: {weld: {expert: output dict}} -> (plan, reasons)"""
+    plan, reasons = {}, {}
+    for w, e in rows.items():
+        line = e["domain"]["line"] if "line" in e["domain"] else w[:2]
+        rs = []
+        if e.get("fault", {}).get("unknown_fault"):
+            rs.append("unknown fault")
+        if any(not m["in_domain"] for m in e["domain"]["models"]):
+            rs.append("out of domain")
+        c = e.get("condition", {})
+        if any(c.get(k, 1) < 0.6 for k in ("confidence", "tool_confidence", "surface_confidence")):
+            rs.append("low confidence")
+        if rs:
+            plan[w], reasons[w] = "ESCALATE", sorted(set(rs)); continue
+        if line in ("L1", "L2"):
+            if e.get("fault", {}).get("process_flag"):
+                plan[w] = "HOLD"; continue
+            p = e["strength"]["p_below_spec"]
+            plan[w] = "SHIP" if p < 0.05 else "HOLD" if p > 0.5 else "INSPECT"
+        elif line == "L3":
+            n = ("worn horn" in c["horn_anvil"]) + ("worn anvil" in c["horn_anvil"])
+            plan[w] = ["SHIP", "INSPECT", "HOLD"][n]
+        else:
+            if c["tool"] == "Damaged" or c["surface"] == "Contaminated":
+                plan[w] = "HOLD"
+            elif c["tool"] == "Worn" or c["surface"] == "Polished":
+                plan[w] = "INSPECT"
+            else:
+                plan[w] = "SHIP"
+    return plan, reasons
+
+
+def answer_for(question, rows, cohort):
+    plan, reasons = decide(rows)
+    if "How many welds get each decision" in question:
+        from collections import Counter
+        c = Counter(plan.values()); return "ANSWER: " + "; ".join(f"{d}: {c.get(d, 0)}" for d in H.DECISIONS)
+    if "give the reason or reasons" in question:
+        esc = [w for w in cohort if plan[w] == "ESCALATE"]
+        return "ANSWER: " + ("; ".join(f"{w}: {', '.join(reasons[w])}" for w in esc) or "none")
+    if "Maintenance:" in question:
+        parts = []
+        for L in ("L1", "L3", "L4"):
+            ws = [w for w in cohort if w.startswith(L)]
+            if not ws:
+                continue
+            if L == "L4":
+                bad = sum(rows[w]["condition"]["tool"] != "New" for w in ws)
+                parts.append(f"L4: {'replace tool' if bad * 2 >= len(ws) else 'keep tool'}")
+            else:
+                h = sum("worn horn" in rows[w]["condition"]["horn_anvil"] for w in ws) * 2 >= len(ws)
+                a = sum("worn anvil" in rows[w]["condition"]["horn_anvil"] for w in ws) * 2 >= len(ws)
+                parts.append(f"{L}: {'both' if h and a else 'horn' if h else 'anvil' if a else 'neither'}")
+        return "ANSWER: " + "; ".join(parts)
+    return "ANSWER: " + PL.fmt_plan({w: plan[w] for w in cohort})
+
+
+def _rows_from_tool_msgs(messages):
+    rows = {}
+    for m in messages:
+        if m.get("role") != "tool":
+            continue
+        r = json.loads(m["content"])
+        for x in r.get("rows", []):
+            if "expert" in r:
+                rows.setdefault(x["weld"], {})[r["expert"]] = x
+            else:   # read_board
+                for ex in H.EXPERTS:
+                    if isinstance(x.get(ex), dict):
+                        rows.setdefault(x["weld"], {})[ex] = {**x[ex], "line": x["line"]}
+        if "reply" in r and r["reply"] and r["reply"] != "done":
+            for line in r["reply"].splitlines():
+                line = line.strip()
+                if line.startswith("{"):
+                    x = json.loads(line); rows.setdefault(x["weld"], {})[r["expert"]] = x
+    return rows
+
+
+class Oracle:
+    """Scripted model. mode: 'perfect' or 'drop' (omits the first listed weld from the plan once)."""
+    def __init__(self, mode="perfect"):
+        self.mode = mode; self.dropped = False
+        self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self.create))
+
+    def create(self, **kw):
+        msgs = kw["messages"]; tools = {t["function"]["name"] for t in kw["tools"]}
+        user = msgs[1]["content"]; done = [m for m in msgs if m.get("role") == "tool"]
+        if "expert agent" in user:                       # sub-agent
+            if not done:
+                return _resp("", [_tc("query_expert", {"welds": "listed"})])
+            r = json.loads(done[-1]["content"])
+            if "rows" in r:
+                return _resp("ANSWER:\n" + "\n".join(json.dumps(x) for x in r["rows"]))
+            return _resp(f"ANSWER: done, {r['stored_on_board']}")
+        cohort = re.search(r"Welds to consider: (.*?)\.\n", user).group(1).split(", ")
+        call = "query_expert" if "query_expert" in tools else "ask_expert"
+        n_ex = sum(1 for m in msgs if m.get("role") == "assistant" and m.get("tool_calls")
+                   for tc in m["tool_calls"] if tc["function"]["name"] == call)
+        if n_ex < len(H.EXPERTS):
+            return _resp("", [_tc(call, {"expert": ex, "welds": "listed"}) for ex in H.EXPERTS])
+        if "read_board" in tools and not any(json.loads(m["content"]).get("rows") and "domain" in json.loads(m["content"])["rows"][0]
+                                             for m in done if "rows" in json.loads(m["content"])):
+            return _resp("", [_tc("read_board", {"welds": "listed"})])
+        rows = _rows_from_tool_msgs(msgs)
+        ans = answer_for(user, rows, cohort)
+        if self.mode == "drop" and not self.dropped and ans.startswith("ANSWER: SHIP"):
+            self.dropped = True
+            ans = ans.replace(cohort[0] + ", ", "").replace(", " + cohort[0], "").replace(cohort[0], "")
+        return _resp(ans)
+
+
+def setup(arch, memory, critic=False):
+    H.ARCH, H.MEMORY, H.CRITIC = arch, memory, critic
+    H.SAMPLING = {}; H.KEEP_REASONING = False; H.FORMAT_RETRIES = 0
+
+
+@pytest.mark.parametrize("arch,memory", [("A1", "M1"), ("A1", "M2"), ("A3", "M1"), ("A3", "M2")])
+@pytest.mark.parametrize("n", [16, 64])
+def test_perfect_oracle_gets_tool_key(arch, memory, n):
+    setup(arch, memory)
+    cohort = PL.sample_cohort(n, PL.first_seed(n))
+    res = H.run(Oracle(), "scripted", cohort, (20, 30))
+    assert [r["task_id"] for r in res] == ["P4-plan", "P4-counts", "P4-root-cause", "P4-maintenance"]
+    assert all(r["correct"] for r in res), [(r["task_id"], r["final_answer"][:200], r["expected_answer"][:200]) for r in res if not r["correct"]]
+
+
+def test_a3_logs_sub_runs_and_tokens():
+    setup("A3", "M1")
+    cohort = PL.sample_cohort(16, PL.first_seed(16))
+    r = H.run(Oracle(), "scripted", cohort, (20, 30), only={"P4-plan"})[0]
+    subs = [tc for tc in r["tool_calls"] if "sub_run" in tc]
+    assert len(subs) == 4 and all(tc["sub_run"]["role"].startswith("sub:") for tc in subs)
+    assert r["sub_input_tokens"] > 0 and r["input_tokens"] == r["coordinator_input_tokens"] + r["sub_input_tokens"]
+
+
+def test_truth_never_reaches_agent():
+    setup("A1", "M1")
+    cohort = PL.sample_cohort(64, PL.first_seed(64))
+    ctx = H.Ctx(cohort=cohort)
+    for ex in H.EXPERTS:
+        txt = json.dumps(H.tool_query_expert(ctx, ex, "listed"))
+        assert "measured" not in txt and "truth" not in txt and "strength_N\"" not in txt.replace("pred_strength_N", "")
+
+
+def test_out_of_domain_only_visible_in_domain_expert():
+    setup("A1", "M1")
+    W = PL.welds()
+    w = next(x for x in W if W[x]["line"] == "L3" and W[x]["material"] == PL.NEW_MATERIAL)
+    assert "in_domain" not in json.dumps(H.expert_output("condition", w))
+    d = H.expert_output("domain", w)
+    assert d["models"] == [{"model": "hornanvil_L3_cross", "in_domain": False}]
+
+
+def test_critic_catches_missing_weld_once():
+    setup("A1", "M2", critic=True)
+    cohort = PL.sample_cohort(16, PL.first_seed(16))
+    r = H.run(Oracle("drop"), "scripted", cohort, (20, 30), only={"P4-plan"})[0]
+    assert r["critic"]["rejections"] == 1 and r["correct"]
+
+
+def test_critic_off_lets_missing_weld_through():
+    setup("A1", "M2", critic=False)
+    cohort = PL.sample_cohort(16, PL.first_seed(16))
+    r = H.run(Oracle("drop"), "scripted", cohort, (20, 30), only={"P4-plan"})[0]
+    assert not r["correct"]
+
+
+def test_board_only_in_m2():
+    cohort = PL.sample_cohort(16, PL.first_seed(16))
+    setup("A1", "M1"); assert H.run(Oracle(), "s", cohort, (20, 30), only={"P4-plan"})[0]["board"] is None
+    setup("A1", "M2"); b = H.run(Oracle(), "s", cohort, (20, 30), only={"P4-plan"})[0]["board"]
+    assert set(b) == set(cohort) and all(H.required_board(w) <= set(b[w]) for w in cohort)
+
+
+def test_cli_writes_json_meta_trace(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "OpenAI", lambda **kw: Oracle())
+    out = tmp_path / "run.json"
+    H.main(["--dataset", ".", "--model", "local", "--base-url", "http://127.0.0.1:8080/v1", "--arch", "A3",
+            "--memory", "M2", "--critic", "on", "--cohort-size", "16", "--seed", "1", "--temperature", "1.0",
+            "--save-json", str(out), "--save-trace", str(tmp_path / "run.md"), "--design", "A3M2C"])
+    res = json.loads(out.read_text()); meta = json.loads((tmp_path / "run.json.meta.json").read_text())
+    assert len(res) == 4 and all(r["correct"] for r in res)
+    assert meta["arch"] == "A3" and meta["memory"] == "M2" and meta["critic"] is True and meta["cohort_seed"] == PL.first_seed(16)
+    assert (tmp_path / "run.md").exists()
+
+
+def test_critic_requires_m2():
+    with pytest.raises(SystemExit):
+        H.main(["--dataset", ".", "--model", "m", "--memory", "M1", "--critic", "on"])
+
+
+def test_rootcause_critic_does_not_require_strength():
+    setup("A1", "M2", critic=True)
+    cohort = PL.sample_cohort(16, PL.first_seed(16))
+    ctx = H.Ctx(cohort=cohort)
+    for ex in ("domain", "fault", "condition"):
+        H.tool_query_expert(ctx, ex, "listed")
+    rc = PL.decision
+    esc = [w for w in cohort if rc(w)[0] == "ESCALATE"]
+    reasons = {w: sorted({c for c in H.REASON_CATS if any(c in r for r in rc(w)[1])}) for w in esc}
+    ans = "; ".join(f"{w}: {', '.join(r)}" for w, r in reasons.items())
+    assert H.make_critic(ctx, "rootcause")(ans) is None          # strength not needed
+    assert H.make_critic(ctx, "plan")(PL.fmt_plan(PL.plan(cohort))) is not None   # plan still needs strength
+
+
+def test_required_board_by_kind():
+    W = PL.welds()
+    l1 = next(w for w in W if W[w]["line"] == "L1"); l2 = next(w for w in W if W[w]["line"] == "L2")
+    assert H.required_board(l1, "plan") == {"domain", "fault", "condition", "strength"}
+    assert H.required_board(l1, "rootcause") == {"domain", "fault", "condition"}
+    assert H.required_board(l2, "rootcause") == {"domain"}
+
+
+def test_request_timeout_reaches_client(tmp_path, monkeypatch):
+    seen = {}
+    def fake(**kw):
+        seen.update(kw); return Oracle()
+    monkeypatch.setattr(H, "OpenAI", fake)
+    out = tmp_path / "run.json"
+    H.main(["--dataset", ".", "--model", "local", "--base-url", "http://127.0.0.1:8080/v1", "--arch", "A1",
+            "--memory", "M2", "--cohort-size", "16", "--seed", "1", "--format-retries", "3",
+            "--request-timeout-s", "3600", "--save-json", str(out), "--only-tasks", "P4-plan"])
+    assert seen["timeout"] == 3600 and seen["max_retries"] == 0
+    meta = json.loads((tmp_path / "run.json.meta.json").read_text())
+    assert meta["harness_version"] == "1.0.2" and meta["request_timeout_s"] == 3600
+
+
+def test_default_timeout_matches_v101_client_default(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(H, "OpenAI", lambda **kw: (seen.update(kw), Oracle())[1])
+    H.main(["--dataset", ".", "--model", "local", "--memory", "M1", "--cohort-size", "16", "--seed", "1",
+            "--only-tasks", "P4-plan", "--save-json", str(tmp_path / "r.json")])
+    assert seen["timeout"] == 600.0

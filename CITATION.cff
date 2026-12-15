@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "umw-agent-teams: work division in tool-using LLM agent teams for compound multi-line quality decisions"
+repository-code: "https://github.com/bfujah/umw-agent-teams"
+license: MIT
+authors:
+  - family-names: Ajenifujah
+    given-names: Olabode
+  - family-names: Cao
+    given-names: Yue
+  - family-names: Erol
+    given-names: Baris
+  - family-names: Ghassemi-Armaki
+    given-names: Hassan
+  - family-names: Ozdemir
+    given-names: Alp
+  - family-names: Arinez
+    given-names: Jorge F.
+  - family-names: Abell
+    given-names: Jeffrey A.
+  - family-names: Shao
+    given-names: Chenhui
+preferred-citation:
+  type: article
+  title: "Work division in tool-using LLM agent teams for compound multi-line quality decisions in manufacturing"
+  journal: "Journal of Manufacturing Systems"
+  year: 2026
+  status: submitted
+  authors:
+    - family-names: Ajenifujah
+      given-names: Olabode
+    - family-names: Cao
+      given-names: Yue
+    - family-names: Erol
+      given-names: Baris
+    - family-names: Ghassemi-Armaki
+      given-names: Hassan
+    - family-names: Ozdemir
+      given-names: Alp
+    - family-names: Arinez
+      given-names: Jorge F.
+    - family-names: Abell
+      given-names: Jeffrey A.
+    - family-names: Shao
+      given-names: Chenhui

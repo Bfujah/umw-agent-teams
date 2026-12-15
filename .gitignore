@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+~$*
+.env
+# raw run outputs are deposited on Zenodo; unzip them here locally
+results/p4/*
+!results/p4/README.md
+
+# welding data are not distributed (available on request)
+p3_tools/tables/
+p4_tools/tables/
